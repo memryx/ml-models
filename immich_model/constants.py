@@ -25,6 +25,7 @@ class ModelTask(StrEnum):
 class ModelFormat(StrEnum):
     ONNX = "onnx"
     RKNN = "rknn"
+    MEMRYX = "memryx"
 
 
 class SourceMetadata(NamedTuple):
@@ -80,6 +81,9 @@ class Soc(StrEnum):
 RKNN_SOCS = list(Soc)
 
 SUBMODELS = list(Submodel)
+
+# Models supported for MemryX compilation (facial recognition only for now)
+MEMRYX_SUPPORTED_MODELS = frozenset({"buffalo_s", "buffalo_m", "buffalo_l"})
 
 CATALOG = Path(__file__).resolve().parents[1] / "models.yaml"
 FIXTURES = CATALOG.parent / "ci"

@@ -7,6 +7,7 @@ from ._cli import ModelName
 from .constants import DELETE_PATTERNS, FIXTURES
 from .onnx.cli import app as onnx_app
 from .rknn.cli import app as rknn_app
+from .memryx.cli import app as memryx_app
 
 app = Typer(
     no_args_is_help=True,
@@ -15,6 +16,7 @@ app = Typer(
 )
 app.add_typer(onnx_app, name="onnx")
 app.add_typer(rknn_app, name="rknn")
+app.add_typer(memryx_app, name="memryx")
 
 
 @app.command()
